@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "clienttada",
+  "version": "${version}",
+  "name": "Tada Client",
+  "description": "An original modular Fabric client for Minecraft 26.4.",
+  "authors": ["Tada Client contributors"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.tada.clienttada.TadaClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
