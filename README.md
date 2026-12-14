@@ -1,53 +1,50 @@
 # Tada Client
 
-Tada Client is an original client-side Fabric mod for Minecraft Java 26.4.
+Tada Client is a Minecraft Java 26.4 client project.
 
-## Current development build: 0.1.1
+## Available builds
 
-This is an early development build, **not the promised 100–200 module release yet**. It contains six implemented modules and a custom Click GUI. The modules below are real registered features, not empty placeholders.
+### Tada Client (based on Meteor) — high-module-count build
 
-### Implemented modules
+- 192 module implementation classes from the Meteor Client `mc-update` branch.
+- Minecraft 26.4, Fabric Loader 0.20.1+, Java 25+.
+- Custom display name: `Tada Client (based on Meteor)`.
+- Internal mod ID stays `meteor-client` to preserve upstream compatibility.
+- This is a GPL-3.0 community repackaging, not a fully original implementation. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-- **Auto Clicker** — holds attack while enabled; integrated singleplayer only.
-- **Auto Eat** — uses edible food in the main hand when hunger is 16 or lower; integrated singleplayer only.
-- **Auto Mine** — holds attack while the crosshair targets a block; integrated singleplayer only.
-- **Fast Place** — holds use while holding a block item and aiming at a block; integrated singleplayer only.
-- **Sprint Assist** — keeps sprint enabled while moving forward.
-- **Coordinates HUD** — displays XYZ coordinates.
+Upstream project: https://github.com/MeteorDevelopment/meteor-client  
+Upstream branch: `mc-update`  
+Upstream commit: `607b699c72cea3a1edaaf742cdaf8d33ded43436`
 
-The current GUI opens with **Right Shift**. It has categories and text search. Select a module to toggle it. Escape or Right Shift closes the GUI.
+### Original standalone Tada prototype — v0.1.1
 
-### Planned feature families (not implemented yet)
+The original source files in this repository implement a separate six-module Fabric prototype:
 
-X-Ray ore highlighting, Auto Totem, Crystal helper, Mace helper, Auto Tool, inventory utilities, movement options, and expanded HUD/visual features. These are roadmap items, not working modules in 0.1.1.
+- Auto Clicker (singleplayer only)
+- Auto Eat (singleplayer only)
+- Auto Mine (singleplayer only)
+- Fast Place (singleplayer only)
+- Sprint Assist
+- Coordinates HUD
+
+It has its own Click GUI opened with Right Shift. This prototype is not the 192-module build.
 
 ## Requirements
 
-- Minecraft Java **26.4**
-- Fabric Loader **0.20.1+**
-- Java **25+**
-- Fabric API **0.169.4+26.4**
+- Minecraft Java 26.4
+- Fabric Loader 0.20.1+
+- Java 25+
+- The Meteor-based build bundles its listed libraries in the mod JAR. The standalone prototype also requires Fabric API 26.4.
 
-## Install in the official launcher
+## Install
 
-1. Install Fabric Loader for Minecraft 26.4 using the Fabric installer.
+1. Install Fabric for Minecraft 26.4 in your launcher.
 2. Launch the Fabric 26.4 profile once and close Minecraft.
-3. Put `clienttada-0.1.1.jar` and Fabric API for 26.4 into `%appdata%\.minecraft\mods`.
-4. Remove older `clienttada-*.jar` files first, so only one Tada Client version is loaded.
-5. Start the Fabric 26.4 profile and press **Right Shift**.
+3. Put the selected Tada JAR into the instance's `mods` folder.
+4. Remove older copies of the same mod before launching.
 
-This is a Fabric mod, not a separate launcher. It also works in third-party launchers that support Fabric instances.
+This is a Fabric mod, not a separate launcher. It works in any launcher that supports Fabric instances.
 
-## Build
+## License
 
-Use JDK 25 and Gradle 9.8.0:
-
-```bash
-gradle build
-```
-
-The build produces the mod jar in `build/libs/`. GitHub Actions builds the project and uploads the jar as an artifact.
-
-## Copyright
-
-Tada Client's code is written for this repository. It does not copy proprietary source code from Meteor, Wurst, or other clients. New features may be independently implemented based on common mod concepts.
+The standalone prototype source is MIT-licensed. The Meteor-based build and all derivative distribution of Meteor code remain under GPL-3.0. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the license included in that JAR.
