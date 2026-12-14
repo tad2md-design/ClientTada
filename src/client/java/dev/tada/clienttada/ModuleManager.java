@@ -99,7 +99,7 @@ public final class ModuleManager {
                 minecraft -> {
                     if (minecraft.player != null
                             && minecraft.hasSingleplayerServer()
-                            && minecraft.screen == null) {
+                            && minecraft.gui.screen() == null) {
                         minecraft.options.keyAttack.setDown(true);
                     }
                 },
