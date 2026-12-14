@@ -114,7 +114,7 @@ public final class ModuleManager {
                 minecraft -> {
                     boolean shouldMine = minecraft.player != null
                             && minecraft.hasSingleplayerServer()
-                            && minecraft.screen == null
+                            && minecraft.gui.screen() == null
                             && minecraft.hitResult != null
                             && minecraft.hitResult.getType() == HitResult.Type.BLOCK;
 
