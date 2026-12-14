@@ -7,6 +7,7 @@ import java.util.Locale;
 import java.util.stream.Collectors;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.phys.HitResult;
@@ -48,7 +49,7 @@ public final class ModuleManager {
                             && minecraft.hasSingleplayerServer()
                             && minecraft.gui.screen() == null
                             && minecraft.player.getFoodData().getFoodLevel() <= 16
-                            && minecraft.player.getMainHandItem().isEdible();
+                            && minecraft.player.getMainHandItem().get(DataComponents.FOOD) != null;
 
                     minecraft.options.keyUse.setDown(shouldEat);
                 },
