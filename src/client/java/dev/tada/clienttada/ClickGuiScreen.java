@@ -15,7 +15,7 @@ public final class ClickGuiScreen extends Screen {
     private static final int PANEL_WIDTH = 620;
     private static final int PANEL_HEIGHT = 360;
     private static final int SIDEBAR_WIDTH = 142;
-    private ModuleCategory selectedCategory = ModuleCategory.HUD;
+    private ModuleCategory selectedCategory = ModuleCategory.COMBAT;
     private String search = "";
 
     public ClickGuiScreen() {
