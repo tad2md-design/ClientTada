@@ -2,11 +2,13 @@ package dev.tada.clienttada;
 
 import java.util.List;
 
-import org.lwjgl.glfw.GLFW;
-
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.CharInput;
+import net.minecraft.client.input.KeyInput;
 import net.minecraft.network.chat.Component;
 
 public final class ClickGuiScreen extends Screen {
@@ -95,8 +97,10 @@ public final class ClickGuiScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button == 0) {
+    public boolean mouseClicked(Click event, boolean doubleClick) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
+            double mouseX = event.x();
+            double mouseY = event.y();
             int x = panelX();
             int y = panelY();
 
@@ -122,33 +126,34 @@ public final class ClickGuiScreen extends Screen {
             }
         }
 
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override
-    public boolean charTyped(char codePoint, int modifiers) {
-        if (!Character.isISOControl(codePoint)) {
-            search += codePoint;
+    public boolean charTyped(CharInput event) {
+        if (event.isAllowedChatCharacter()) {
+            search += event.codepointAsString();
             return true;
         }
-        return super.charTyped(codePoint, modifiers);
+        return super.charTyped(event);
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (keyCode == GLFW.GLFW_KEY_ESCAPE || keyCode == GLFW.GLFW_KEY_RIGHT_SHIFT) {
+    public boolean keyPressed(KeyInput event) {
+        int keyCode = event.keycode();
+        if (keyCode == InputConstants.KEY_ESCAPE || keyCode == InputConstants.KEY_RSHIFT) {
             onClose();
             return true;
         }
-        if (keyCode == GLFW.GLFW_KEY_BACKSPACE && !search.isEmpty()) {
+        if (keyCode == InputConstants.KEY_BACKSPACE && !search.isEmpty()) {
             search = search.substring(0, search.length() - 1);
             return true;
         }
-        if (keyCode == GLFW.GLFW_KEY_DELETE) {
+        if (keyCode == InputConstants.KEY_DELETE) {
             search = "";
             return true;
         }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+        return super.keyPressed(event);
     }
 
     @Override
