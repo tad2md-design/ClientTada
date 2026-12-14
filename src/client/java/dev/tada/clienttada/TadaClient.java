@@ -35,7 +35,7 @@ public final class TadaClient implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openGuiKey.consumeClick()) {
-                client.gui.setScreen(new ClickGuiScreen());
+                client.setScreen(new ClickGuiScreen());
             }
             ModuleManager.tick(client);
         });
