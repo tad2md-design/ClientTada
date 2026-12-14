@@ -1,7 +1,6 @@
 package dev.tada.clienttada;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import org.lwjgl.glfw.GLFW;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -11,7 +10,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 
@@ -30,8 +28,8 @@ public final class TadaClient implements ClientModInitializer {
 
         openGuiKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.clienttada.open_gui",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_RIGHT_SHIFT,
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_RSHIFT,
                 KEY_CATEGORY
         ));
 
@@ -49,7 +47,7 @@ public final class TadaClient implements ClientModInitializer {
         );
     }
 
-    private static void renderHud(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    private static void renderHud(GuiGraphicsExtractor graphics) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player != null) {
             ModuleManager.render(minecraft, graphics);
