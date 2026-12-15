@@ -1,13 +1,9 @@
 package dev.tada.clienttada;
 
 public enum ModuleCategory {
-    COMBAT("Combat"),
-    MOVEMENT("Movement"),
-    RENDER("Render"),
-    PLAYER("Player"),
-    WORLD("World"),
     HUD("HUD"),
-    MISC("Misc");
+    VISUAL("Visual"),
+    UTILITY("Utility");
 
     private final String label;
 

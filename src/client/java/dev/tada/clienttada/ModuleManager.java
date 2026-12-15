@@ -7,10 +7,7 @@ import java.util.Locale;
 import java.util.stream.Collectors;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.phys.HitResult;
 
 public final class ModuleManager {
     private static final List<TadaModule> MODULES = new ArrayList<>();
@@ -26,93 +23,10 @@ public final class ModuleManager {
         initialized = true;
 
         MODULES.add(new TadaModule(
-                "Auto Clicker",
-                "Holds attack in an integrated singleplayer world only.",
-                ModuleCategory.COMBAT,
-                minecraft -> {
-                    if (minecraft.player != null
-                            && minecraft.hasSingleplayerServer()
-                            && minecraft.gui.screen() == null) {
-                        minecraft.options.keyAttack.setDown(true);
-                    }
-                },
-                null,
-                minecraft -> minecraft.options.keyAttack.setDown(false)
-        ));
-
-        MODULES.add(new TadaModule(
-                "Auto Eat",
-                "Uses food in your main hand when hunger is low; singleplayer only.",
-                ModuleCategory.PLAYER,
-                minecraft -> {
-                    boolean shouldEat = minecraft.player != null
-                            && minecraft.hasSingleplayerServer()
-                            && minecraft.gui.screen() == null
-                            && minecraft.player.getFoodData().getFoodLevel() <= 16
-                            && minecraft.player.getMainHandItem().get(DataComponents.FOOD) != null;
-
-                    minecraft.options.keyUse.setDown(shouldEat);
-                },
-                null,
-                minecraft -> minecraft.options.keyUse.setDown(false)
-        ));
-
-        MODULES.add(new TadaModule(
-                "Auto Mine",
-                "Holds attack only while targeting a block; singleplayer only.",
-                ModuleCategory.WORLD,
-                minecraft -> {
-                    boolean shouldMine = minecraft.player != null
-                            && minecraft.hasSingleplayerServer()
-                            && minecraft.gui.screen() == null
-                            && minecraft.hitResult != null
-                            && minecraft.hitResult.getType() == HitResult.Type.BLOCK;
-
-                    minecraft.options.keyAttack.setDown(shouldMine);
-                },
-                null,
-                minecraft -> minecraft.options.keyAttack.setDown(false)
-        ));
-
-        MODULES.add(new TadaModule(
-                "Fast Place",
-                "Repeats block use while aiming at a block; singleplayer only.",
-                ModuleCategory.WORLD,
-                minecraft -> {
-                    boolean holdingBlock = minecraft.player != null
-                            && minecraft.player.getMainHandItem().getItem() instanceof BlockItem;
-
-                    boolean shouldPlace = holdingBlock
-                            && minecraft.hasSingleplayerServer()
-                            && minecraft.gui.screen() == null
-                            && minecraft.hitResult != null
-                            && minecraft.hitResult.getType() == HitResult.Type.BLOCK;
-
-                    minecraft.options.keyUse.setDown(shouldPlace);
-                },
-                null,
-                minecraft -> minecraft.options.keyUse.setDown(false)
-        ));
-
-        MODULES.add(new TadaModule(
-                "Sprint Assist",
-                "Automatically keeps sprint enabled while moving forward.",
-                ModuleCategory.MOVEMENT,
-                minecraft -> {
-                    if (minecraft.player != null
-                            && minecraft.options.keyUp.isDown()
-                            && !minecraft.player.isCrouching()) {
-                        minecraft.player.setSprinting(true);
-                    }
-                },
-                null,
-                null
-        ));
-
-        MODULES.add(new TadaModule(
                 "Coordinates HUD",
-                "Displays your XYZ coordinates.",
+                "Shows your current X, Y and Z coordinates.",
                 ModuleCategory.HUD,
+                false,
                 null,
                 (minecraft, graphics) -> {
                     if (minecraft.player != null) {
@@ -125,6 +39,25 @@ public final class ModuleManager {
                         );
                         graphics.text(minecraft.font, text, 8, 8, 0xFFFFFFFF, true);
                     }
+                },
+                null
+        ));
+
+        MODULES.add(new TadaModule(
+                "FPS Counter",
+                "Shows the current Minecraft frame rate.",
+                ModuleCategory.HUD,
+                false,
+                null,
+                (minecraft, graphics) -> {
+                    graphics.text(
+                            minecraft.font,
+                            "FPS: " + minecraft.getFps(),
+                            8,
+                            21,
+                            0xFFFFFFFF,
+                            true
+                    );
                 },
                 null
         ));
