@@ -22,8 +22,8 @@ public final class ModuleManager {
         }
         initialized = true;
 
-        // A client-only zoom. It changes the local FOV setting and restores the
-        // player's previous value as soon as the module is disabled.
+        // A client-only zoom. The original FOV is restored when the module is
+        // disabled or when the player leaves a world/server.
         int[] previousFov = {-1};
         int[] targetFov = {30};
 
@@ -33,12 +33,16 @@ public final class ModuleManager {
                 ModuleCategory.VISUAL,
                 "Zoom FOV",
                 targetFov[0],
-                20,
+                30,
                 70,
                 5,
                 value -> targetFov[0] = value,
                 minecraft -> {
                     if (minecraft.player == null) {
+                        if (previousFov[0] >= 0) {
+                            minecraft.options.fov().set(previousFov[0]);
+                            previousFov[0] = -1;
+                        }
                         return;
                     }
                     if (previousFov[0] < 0) {
