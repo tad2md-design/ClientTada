@@ -49,15 +49,46 @@ public final class ModuleManager {
                 ModuleCategory.HUD,
                 false,
                 null,
+                (minecraft, graphics) -> graphics.text(
+                        minecraft.font,
+                        "FPS: " + minecraft.getFps(),
+                        8,
+                        21,
+                        0xFFFFFFFF,
+                        true
+                ),
+                null
+        ));
+
+        MODULES.add(new TadaModule(
+                "Day Counter",
+                "Displays the current day number in the world.",
+                ModuleCategory.HUD,
+                false,
+                null,
                 (minecraft, graphics) -> {
-                    graphics.text(
-                            minecraft.font,
-                            "FPS: " + minecraft.getFps(),
-                            8,
-                            21,
-                            0xFFFFFFFF,
-                            true
-                    );
+                    if (minecraft.level != null) {
+                        long day = Math.floorDiv(minecraft.level.getDayTime(), 24000L) + 1L;
+                        graphics.text(minecraft.font, "Day: " + day, 8, 34, 0xFFFFFFFF, true);
+                    }
+                },
+                null
+        ));
+
+        MODULES.add(new TadaModule(
+                "World Clock",
+                "Displays the in-game time as HH:MM.",
+                ModuleCategory.HUD,
+                false,
+                null,
+                (minecraft, graphics) -> {
+                    if (minecraft.level != null) {
+                        long time = Math.floorMod(minecraft.level.getDayTime(), 24000L);
+                        long minutes = time * 60L / 1000L;
+                        String clock = String.format(Locale.ROOT, "%02d:%02d",
+                                (minutes / 60L) % 24L, minutes % 60L);
+                        graphics.text(minecraft.font, "World time: " + clock, 8, 47, 0xFFFFFFFF, true);
+                    }
                 },
                 null
         ));
