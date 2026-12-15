@@ -24,13 +24,13 @@ public final class TadaClient implements ClientModInitializer {
 
         openGuiRightShift = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.clienttada.open_gui",
-                InputConstants.Type.KEYSYM,
+                InputConstants.Type.KEYBOARD,
                 InputConstants.KEY_RSHIFT,
                 KEY_CATEGORY
         ));
         openGuiLeftShift = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.clienttada.open_gui_left",
-                InputConstants.Type.KEYSYM,
+                InputConstants.Type.KEYBOARD,
                 InputConstants.KEY_LSHIFT,
                 KEY_CATEGORY
         ));
