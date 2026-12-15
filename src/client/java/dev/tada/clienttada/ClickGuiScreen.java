@@ -12,9 +12,11 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 
 public final class ClickGuiScreen extends Screen {
-    private static final int PANEL_WIDTH = 620;
-    private static final int PANEL_HEIGHT = 360;
-    private static final int SIDEBAR_WIDTH = 142;
+    // About half the size of the first draft, with extra clamping for small windows.
+    private static final int PANEL_WIDTH = 310;
+    private static final int PANEL_HEIGHT = 180;
+    private static final int SIDEBAR_WIDTH = 82;
+
     private ModuleCategory selectedCategory = ModuleCategory.HUD;
     private String search = "";
 
@@ -22,12 +24,24 @@ public final class ClickGuiScreen extends Screen {
         super(Component.literal("Tada Client"));
     }
 
+    private int panelWidth() {
+        return Math.max(220, Math.min(PANEL_WIDTH, this.width - 12));
+    }
+
+    private int panelHeight() {
+        return Math.max(140, Math.min(PANEL_HEIGHT, this.height - 12));
+    }
+
+    private int sidebarWidth() {
+        return Math.min(SIDEBAR_WIDTH, panelWidth() / 3);
+    }
+
     private int panelX() {
-        return Math.max(8, (this.width - PANEL_WIDTH) / 2);
+        return Math.max(6, (this.width - panelWidth()) / 2);
     }
 
     private int panelY() {
-        return Math.max(8, (this.height - PANEL_HEIGHT) / 2);
+        return Math.max(6, (this.height - panelHeight()) / 2);
     }
 
     private List<TadaModule> visibleModules() {
@@ -40,64 +54,61 @@ public final class ClickGuiScreen extends Screen {
 
         int x = panelX();
         int y = panelY();
+        int w = panelWidth();
+        int h = panelHeight();
+        int side = sidebarWidth();
+        int contentX = x + side + 10;
 
-        graphics.fill(0, 0, this.width, this.height, 0x99050A12);
-        graphics.fill(x, y, x + PANEL_WIDTH, y + PANEL_HEIGHT, 0xFF101827);
-        graphics.fill(x, y, x + PANEL_WIDTH, y + 44, 0xFF19263A);
-        graphics.text(this.font, "TADA CLIENT", x + 18, y + 14, 0xFFFFFFFF, true);
-        graphics.text(this.font, "Right Shift / Esc to close", x + 430, y + 16, 0xFF9FB2CC, true);
+        graphics.fill(0, 0, this.width, this.height, 0x88030810);
+        graphics.fill(x, y, x + w, y + h, 0xFF101827);
+        graphics.fill(x, y, x + w, y + 25, 0xFF19263A);
+        graphics.text(this.font, "TADA CLIENT", x + 9, y + 9, 0xFFFFFFFF, true);
+        graphics.text(this.font, "RShift / Esc", x + w - 76, y + 9, 0xFF9FB2CC, false);
 
-        graphics.fill(x + SIDEBAR_WIDTH + 12, y + 56, x + PANEL_WIDTH - 16, y + 82, 0xFF09111E);
-        String searchLabel = search.isEmpty() ? "Search modules..." : "Search: " + search;
-        graphics.text(this.font, searchLabel, x + SIDEBAR_WIDTH + 22, y + 65, 0xFFB8C7DB, false);
-
-        graphics.text(this.font, "CATEGORIES", x + 16, y + 54, 0xFF7D91AE, true);
+        graphics.text(this.font, "CATEGORY", x + 8, y + 34, 0xFF7D91AE, true);
         ModuleCategory[] categories = ModuleCategory.values();
         for (int i = 0; i < categories.length; i++) {
-            int rowY = y + 76 + i * 32;
+            int rowY = y + 48 + i * 23;
             boolean selected = categories[i] == selectedCategory;
-            graphics.fill(x + 10, rowY, x + SIDEBAR_WIDTH, rowY + 27,
+            graphics.fill(x + 6, rowY, x + side - 4, rowY + 19,
                     selected ? 0xFF24446B : 0xFF162235);
-            graphics.text(this.font, categories[i].label(), x + 20, rowY + 8,
-                    selected ? 0xFFFFFFFF : 0xFFB8C7DB, true);
+            graphics.text(this.font, categories[i].label(), x + 11, rowY + 6,
+                    selected ? 0xFFFFFFFF : 0xFFB8C7DB, false);
         }
+
+        graphics.fill(contentX, y + 31, x + w - 9, y + 50, 0xFF09111E);
+        String searchLabel = search.isEmpty() ? "Search..." : search;
+        graphics.text(this.font, searchLabel, contentX + 6, y + 37, 0xFFB8C7DB, false);
 
         graphics.text(this.font, selectedCategory.label() + " MODULES",
-                x + SIDEBAR_WIDTH + 22, y + 94, 0xFF7D91AE, true);
+                contentX, y + 57, 0xFF7D91AE, true);
 
         List<TadaModule> modules = visibleModules();
+        int rowStart = y + 70;
+        int rowHeight = 28;
+        int visibleRows = Math.max(0, Math.min(modules.size(), (h - 94) / rowHeight));
+
         if (modules.isEmpty()) {
-            graphics.text(this.font, "No modules match this search.", x + SIDEBAR_WIDTH + 22,
-                    y + 126, 0xFFB8C7DB, false);
+            graphics.text(this.font, "No modules here.", contentX, rowStart + 7,
+                    0xFFB8C7DB, false);
         }
 
-        int visibleRows = Math.min(modules.size(), 6);
         for (int i = 0; i < visibleRows; i++) {
             TadaModule module = modules.get(i);
-            int rowY = y + 116 + i * 36;
-            graphics.fill(x + SIDEBAR_WIDTH + 16, rowY, x + PANEL_WIDTH - 18, rowY + 31,
-                    0xFF182438);
-            graphics.text(this.font, module.name(), x + SIDEBAR_WIDTH + 27, rowY + 5,
+            int rowY = rowStart + i * rowHeight;
+            graphics.fill(contentX, rowY, x + w - 9, rowY + 23, 0xFF182438);
+            graphics.text(this.font, module.name(), contentX + 6, rowY + 8,
                     0xFFFFFFFF, true);
-            graphics.text(this.font, module.description(), x + SIDEBAR_WIDTH + 27, rowY + 18,
-                    0xFF9FB2CC, false);
-            graphics.fill(x + PANEL_WIDTH - 76, rowY + 8, x + PANEL_WIDTH - 32, rowY + 23,
+
+            int buttonLeft = x + w - 49;
+            graphics.fill(buttonLeft, rowY + 4, x + w - 14, rowY + 19,
                     module.isEnabled() ? 0xFF237B62 : 0xFF39465A);
             graphics.text(this.font, module.isEnabled() ? "ON" : "OFF",
-                    x + PANEL_WIDTH - 67, rowY + 11,
-                    0xFFFFFFFF, true);
-            if (module.hasSettings()) {
-                graphics.text(this.font, "SETTINGS", x + PANEL_WIDTH - 148, rowY + 11,
-                        0xFFB8C7DB, true);
-            }
+                    buttonLeft + 6, rowY + 8, 0xFFFFFFFF, true);
         }
 
-        graphics.text(this.font,
-                "Click a module to toggle it  |  Type to search  |  Backspace to edit",
-                x + 18, y + PANEL_HEIGHT - 22, 0xFF7086A5, false);
-        graphics.text(this.font,
-                ModuleManager.implementedCount() + " safe modules in this build",
-                x + SIDEBAR_WIDTH + 22, y + PANEL_HEIGHT - 22, 0xFF7086A5, false);
+        graphics.text(this.font, "Click row = ON / OFF",
+                x + 9, y + h - 13, 0xFF7086A5, false);
     }
 
     @Override
@@ -107,23 +118,27 @@ public final class ClickGuiScreen extends Screen {
             double mouseY = event.y();
             int x = panelX();
             int y = panelY();
+            int side = sidebarWidth();
 
             ModuleCategory[] categories = ModuleCategory.values();
             for (int i = 0; i < categories.length; i++) {
-                int rowY = y + 76 + i * 32;
-                if (mouseX >= x + 10 && mouseX <= x + SIDEBAR_WIDTH
-                        && mouseY >= rowY && mouseY <= rowY + 27) {
+                int rowY = y + 48 + i * 23;
+                if (mouseX >= x + 6 && mouseX <= x + side - 4
+                        && mouseY >= rowY && mouseY <= rowY + 19) {
                     selectedCategory = categories[i];
                     return true;
                 }
             }
 
             List<TadaModule> modules = visibleModules();
-            int visibleRows = Math.min(modules.size(), 6);
+            int rowStart = y + 70;
+            int rowHeight = 28;
+            int visibleRows = Math.max(0, Math.min(modules.size(),
+                    (panelHeight() - 94) / rowHeight));
             for (int i = 0; i < visibleRows; i++) {
-                int rowY = y + 116 + i * 36;
-                if (mouseX >= x + SIDEBAR_WIDTH + 16 && mouseX <= x + PANEL_WIDTH - 18
-                        && mouseY >= rowY && mouseY <= rowY + 31) {
+                int rowY = rowStart + i * rowHeight;
+                if (mouseX >= x + side + 10 && mouseX <= x + panelWidth() - 9
+                        && mouseY >= rowY && mouseY <= rowY + 23) {
                     modules.get(i).toggle(Minecraft.getInstance());
                     return true;
                 }
