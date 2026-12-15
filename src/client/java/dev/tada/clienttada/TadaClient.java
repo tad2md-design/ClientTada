@@ -15,21 +15,28 @@ public final class TadaClient implements ClientModInitializer {
             Identifier.fromNamespaceAndPath(MOD_ID, "main")
     );
 
-    private static KeyMapping openGuiKey;
+    private static KeyMapping openGuiRightShift;
+    private static KeyMapping openGuiLeftShift;
 
     @Override
     public void onInitializeClient() {
         ModuleManager.registerDefaults();
 
-        openGuiKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+        openGuiRightShift = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.clienttada.open_gui",
-                InputConstants.Type.KEYBOARD,
+                InputConstants.Type.KEYSYM,
                 InputConstants.KEY_RSHIFT,
+                KEY_CATEGORY
+        ));
+        openGuiLeftShift = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.clienttada.open_gui_left",
+                InputConstants.Type.KEYSYM,
+                InputConstants.KEY_LSHIFT,
                 KEY_CATEGORY
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (openGuiKey.consumeClick()) {
+            while (openGuiRightShift.consumeClick() || openGuiLeftShift.consumeClick()) {
                 client.gui.setScreen(new ClickGuiScreen());
             }
             ModuleManager.tick(client);
