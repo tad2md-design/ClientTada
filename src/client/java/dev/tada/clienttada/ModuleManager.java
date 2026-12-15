@@ -9,13 +9,6 @@ import java.util.stream.Collectors;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
-/**
- * Central registry for Tada Client modules.
- * The unrelated HUD widgets (Coordinates, FPS, Day Counter and World Clock)
- * were removed as requested. Feature modules are registered here as they are
- * implemented; an empty registry is preferable to showing fake, non-working
- * toggles.
- */
 public final class ModuleManager {
     private static final List<TadaModule> MODULES = new ArrayList<>();
     private static boolean initialized;
@@ -24,7 +17,45 @@ public final class ModuleManager {
     }
 
     public static void registerDefaults() {
+        if (initialized) {
+            return;
+        }
         initialized = true;
+
+        // A client-only zoom. It changes the local FOV setting and restores the
+        // player's previous value as soon as the module is disabled.
+        int[] previousFov = {-1};
+        int[] targetFov = {30};
+
+        MODULES.add(new TadaModule(
+                "Zoom",
+                "Narrows your field of view while enabled.",
+                ModuleCategory.VISUAL,
+                "Zoom FOV",
+                targetFov[0],
+                20,
+                70,
+                5,
+                value -> targetFov[0] = value,
+                minecraft -> {
+                    if (minecraft.player == null) {
+                        return;
+                    }
+                    if (previousFov[0] < 0) {
+                        previousFov[0] = minecraft.options.fov().get();
+                    }
+                    if (minecraft.options.fov().get() != targetFov[0]) {
+                        minecraft.options.fov().set(targetFov[0]);
+                    }
+                },
+                null,
+                minecraft -> {
+                    if (previousFov[0] >= 0) {
+                        minecraft.options.fov().set(previousFov[0]);
+                        previousFov[0] = -1;
+                    }
+                }
+        ));
     }
 
     public static List<TadaModule> all() {
