@@ -6,10 +6,17 @@ import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
+/**
+ * One user-toggleable Tada Client feature.
+ *
+ * The settings flag is part of the module contract so modules can expose
+ * a settings page later without changing the Click GUI architecture.
+ */
 public final class TadaModule {
     private final String name;
     private final String description;
     private final ModuleCategory category;
+    private final boolean hasSettings;
     private final Consumer<Minecraft> tickAction;
     private final BiConsumer<Minecraft, GuiGraphicsExtractor> renderAction;
     private final Consumer<Minecraft> disableAction;
@@ -19,6 +26,7 @@ public final class TadaModule {
             String name,
             String description,
             ModuleCategory category,
+            boolean hasSettings,
             Consumer<Minecraft> tickAction,
             BiConsumer<Minecraft, GuiGraphicsExtractor> renderAction,
             Consumer<Minecraft> disableAction
@@ -26,6 +34,7 @@ public final class TadaModule {
         this.name = name;
         this.description = description;
         this.category = category;
+        this.hasSettings = hasSettings;
         this.tickAction = tickAction;
         this.renderAction = renderAction;
         this.disableAction = disableAction;
@@ -41,6 +50,10 @@ public final class TadaModule {
 
     public ModuleCategory category() {
         return category;
+    }
+
+    public boolean hasSettings() {
+        return hasSettings;
     }
 
     public boolean isEnabled() {
