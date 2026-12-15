@@ -38,8 +38,8 @@ public final class TadaClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             boolean rightPressed = openGuiRightShift.consumeClick();
             boolean leftPressed = openGuiLeftShift.consumeClick();
-            if ((rightPressed || leftPressed) && client.screen == null) {
-                client.setScreen(new ClickGuiScreen());
+            if ((rightPressed || leftPressed) && client.gui.screen() == null) {
+                client.gui.setScreen(new ClickGuiScreen());
             }
             ModuleManager.tick(client);
         });
