@@ -15,7 +15,7 @@ public final class ClickGuiScreen extends Screen {
     private static final int PANEL_WIDTH = 620;
     private static final int PANEL_HEIGHT = 360;
     private static final int SIDEBAR_WIDTH = 142;
-    private ModuleCategory selectedCategory = ModuleCategory.COMBAT;
+    private ModuleCategory selectedCategory = ModuleCategory.HUD;
     private String search = "";
 
     public ClickGuiScreen() {
@@ -45,7 +45,7 @@ public final class ClickGuiScreen extends Screen {
         graphics.fill(x, y, x + PANEL_WIDTH, y + PANEL_HEIGHT, 0xFF101827);
         graphics.fill(x, y, x + PANEL_WIDTH, y + 44, 0xFF19263A);
         graphics.text(this.font, "TADA CLIENT", x + 18, y + 14, 0xFFFFFFFF, true);
-        graphics.text(this.font, "Minecraft 26.4  |  Right Shift to close", x + 390, y + 16, 0xFF9FB2CC, true);
+        graphics.text(this.font, "Right Shift / Esc to close", x + 430, y + 16, 0xFF9FB2CC, true);
 
         graphics.fill(x + SIDEBAR_WIDTH + 12, y + 56, x + PANEL_WIDTH - 16, y + 82, 0xFF09111E);
         String searchLabel = search.isEmpty() ? "Search modules..." : "Search: " + search;
@@ -62,7 +62,7 @@ public final class ClickGuiScreen extends Screen {
                     selected ? 0xFFFFFFFF : 0xFFB8C7DB, true);
         }
 
-        graphics.text(this.font, selectedCategory.label().toUpperCase() + " MODULES",
+        graphics.text(this.font, selectedCategory.label() + " MODULES",
                 x + SIDEBAR_WIDTH + 22, y + 94, 0xFF7D91AE, true);
 
         List<TadaModule> modules = visibleModules();
@@ -86,13 +86,17 @@ public final class ClickGuiScreen extends Screen {
             graphics.text(this.font, module.isEnabled() ? "ON" : "OFF",
                     x + PANEL_WIDTH - 67, rowY + 11,
                     0xFFFFFFFF, true);
+            if (module.hasSettings()) {
+                graphics.text(this.font, "SETTINGS", x + PANEL_WIDTH - 148, rowY + 11,
+                        0xFFB8C7DB, true);
+            }
         }
 
         graphics.text(this.font,
                 "Click a module to toggle it  |  Type to search  |  Backspace to edit",
                 x + 18, y + PANEL_HEIGHT - 22, 0xFF7086A5, false);
         graphics.text(this.font,
-                ModuleManager.implementedCount() + " implemented modules in this development build",
+                ModuleManager.implementedCount() + " safe modules in this build",
                 x + SIDEBAR_WIDTH + 22, y + PANEL_HEIGHT - 22, 0xFF7086A5, false);
     }
 
