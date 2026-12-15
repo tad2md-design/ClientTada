@@ -27,7 +27,7 @@ This branch is a clean, original Fabric client foundation for Minecraft 26.4.
 
 ## Project notes
 
-This is a new clean branch. The previous `main` branch is preserved and has not been deleted or overwritten.
+This clean rebuild is now merged into `main`. The previous implementation remains available in the repository's Git history.
 
 This rebuild deliberately excludes combat automation, player-through-wall ESP, aimbot, X-ray, exploit teleport, and other unfair gameplay automation. Future additions should focus on harmless visual, HUD, accessibility, and single-player building tools.
 
