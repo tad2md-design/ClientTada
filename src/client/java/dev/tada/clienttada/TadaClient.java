@@ -5,12 +5,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 
 public final class TadaClient implements ClientModInitializer {
@@ -39,18 +34,5 @@ public final class TadaClient implements ClientModInitializer {
             }
             ModuleManager.tick(client);
         });
-
-        HudElementRegistry.attachElementBefore(
-                VanillaHudElements.CHAT,
-                Identifier.fromNamespaceAndPath(MOD_ID, "module_hud"),
-                TadaClient::renderHud
-        );
-    }
-
-    private static void renderHud(GuiGraphicsExtractor graphics) {
-        Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.player != null) {
-            ModuleManager.render(minecraft, graphics);
-        }
     }
 }
